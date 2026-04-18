@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoq | EU-Compliant Invoices for Freelancers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #fafafa;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* --- Navbar --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i { color: var(--primary); }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background-color: #f3f4f6;
+            color: var(--text-main);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            background: radial-gradient(circle at 50% 0%, #e0e7ff 0%, transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: #eef2ff;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Differentiation Section --- */
+        .differentiation {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .diff-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .diff-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .diff-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- App Interface (The Form) --- */
+        .app-section {
+            padding: 80px 5%;
+            max-width: 800px;
+            margin: 0 auto;
+            scroll-margin-top: 100px; /* For smooth scrolling offset */
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            background: #f9fafb;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            background: #fff;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 30px 0;
+            grid-column: 1 / -1;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            background: #f9fafb;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            background: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .hero { padding: 60px 20px; }
+            .app-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">
+        <i class="fa-solid fa-file-invoice"></i> INVOQ
+    </a>
+    <a href="#app" class="btn">Create Invoice</a>
+</header>
+
+<section class="hero">
+    <h1 class="animate-fade-up">Create EU-compliant invoices in seconds.</h1>
+    <p class="animate-fade-up delay-1">Stop worrying about VAT rules. Invoq automatically handles EU tax logic so you can focus on your work.</p>
+    <div class="animate-fade-up delay-2">
+        <a href="#app" class="btn" style="padding: 15px 30px; font-size: 1.1rem;">
+            Create Invoice Now <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-grid">
+        <div class="feature-card animate-fade-up delay-1">
+            <div class="feature-icon">
+                <i class="fa-solid fa-calculator"></i>
+            </div>
+            <h3>Automatic VAT handling</h3>
+            <p>No confusion, no manual calculation. Enter the details and we automatically apply reverse charge or local VAT based on EU rules.</p>
+        </div>
+        <div class="feature-card animate-fade-up delay-2">
+            <div class="feature-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <h3>Instant PDF Generation</h3>
+            <p>Professional invoices generated instantly in PDF format. Clean, readable, and ready for your accounting software.</p>
+        </div>
+        <div class="feature-card animate-fade-up delay-3">
+            <div class="feature-icon">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h3>Send Directly via Email</h3>
+            <p>Send invoices directly via email with a customizable preview before sending. Save time jumping between tabs.</p>
+        </div>
+    </div>
+</section>
+
+<section class="differentiation">
+    <div class="diff-content animate-fade-up">
+        <h2>Why choose Invoq?</h2>
+        <p>Most tools are generic and require manual VAT selection, leaving room for expensive tax errors.</p>
+        <p><strong>Invoq removes tax confusion completely.</strong></p>
+        <p>Built specifically for EU freelancers and cross-border work, ensuring your invoices are always compliant.</p>
+    </div>
+</section>
+
+<section id="app" class="app-section">
+    <div class="app-card animate-fade-up">
+        <h2 style="margin-bottom: 20px; font-size: 1.5rem;">New Invoice</h2>
+
+        <form id="invoiceForm" onsubmit="event.preventDefault(); generateInvoice();">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fName">Your Name / Company</label>
+                    <input type="text" id="fName" placeholder="e.g. Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="fCountry">Your Country (EU Code)</label>
+                    <input type="text" id="fCountry" placeholder="e.g. SE, DE, FR" maxlength="2" required style="text-transform: uppercase;">
+                </div>
+
+                <hr>
+
+                <div class="form-group">
+                    <label for="cName">Client Name / Company</label>
+                    <input type="text" id="cName" placeholder="e.g. Acme Corp" required>
+                </div>
+                <div class="form-group">
+                    <label for="cEmail">Client Email</label>
+                    <input type="email" id="cEmail" placeholder="billing@acme.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="cCountry">Client Country (Code)</label>
+                    <input type="text" id="cCountry" placeholder="e.g. DE, US" maxlength="2" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label for="cVat">Client VAT ID (Optional)</label>
+                    <input type="text" id="cVat" placeholder="e.g. DE123456789">
+                </div>
+
+                <hr>
+
+                <div class="form-group full-width">
+                    <label for="service">Service Description</label>
+                    <input type="text" id="service" placeholder="e.g. Backend Development Consulting" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="amount">Net Amount (€)</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                </div>
+
+                <div class="form-group full-width" style="margin-top: 10px;">
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center; padding: 15px; font-size: 1.1rem;" id="generateBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Invoice
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div id="result-section" class="result-box hidden">
+            <h3 style="color: #166534; margin-bottom: 10px;">Invoice Generated! 🎉</h3>
+            <p id="vat-info" style="color: #15803d; margin-bottom: 20px; font-weight: 500;"></p>
+
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" onclick="downloadPdf()">
+                    <i class="fa-solid fa-download"></i> Download PDF
+                </button>
+                <button type="button" class="btn" onclick="openEmailModal()">
+                    <i class="fa-solid fa-envelope"></i> Send via Email
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border-color);">
+    &copy; 2026 Invoq. Built for EU Freelancers.
+</footer>
+
+<div class="modal-overlay" id="emailModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Send Invoice</h3>
+            <button class="close-btn" onclick="closeEmailModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label for="emailSubj">Subject</label>
+            <input type="text" id="emailSubj">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="emailBody">Message</label>
+            <textarea id="emailBody" rows="6"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button class="btn btn-outline" onclick="closeEmailModal()">Cancel</button>
+            <button class="btn" id="sendBtn" onclick="sendEmail()">Send Invoice</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // App Logic (Connected to Spring Boot API)
+    let currentPdfBase64 = "";
+    let currentClientEmail = "";
+
+    async function generateInvoice() {
+        const btn = document.getElementById('generateBtn');
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Generating...';
+        btn.disabled = true;
+
+        const payload = {
+            freelancerName: document.getElementById('fName').value,
+            freelancerCountry: document.getElementById('fCountry').value.toUpperCase(),
+            clientName: document.getElementById('cName').value,
+            clientEmail: document.getElementById('cEmail').value,
+            clientCountry: document.getElementById('cCountry').value.toUpperCase(),
+            vatNumber: document.getElementById('cVat').value,
+            serviceDescription: document.getElementById('service').value,
+            amount: parseFloat(document.getElementById('amount').value)
+        };
+
+        try {
+            // Ensure this endpoint matches your Spring Boot controller
+            const res = await fetch('/api/invoice/generate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) throw new Error('Failed to generate invoice');
+
+            const data = await res.json();
+
+            currentPdfBase64 = data.pdfBase64;
+            currentClientEmail = payload.clientEmail;
+
+            document.getElementById('vat-info').innerText = `Total: €${data.totalAmount.toFixed(2)} (${data.vatNote})`;
+            document.getElementById('emailSubj').value = data.previewSubject;
+            document.getElementById('emailBody').value = data.previewBody;
+
+            document.getElementById('result-section').classList.remove('hidden');
+
+            // Scroll slightly to show results
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        } catch (error) {
+            alert("Error generating invoice. Check console or backend connection.");
+            console.error(error);
+        } finally {
+            btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Invoice';
+            btn.disabled = false;
+        }
+    }
+
+    function downloadPdf() {
+        if (!currentPdfBase64) return;
+        const link = document.createElement('a');
+        link.href = `data:application/pdf;base64,${currentPdfBase64}`;
+        link.download = `Invoice_${document.getElementById('cName').value.replace(/\s+/g, '_')}.pdf`;
+        link.click();
+    }
+
+    function openEmailModal() {
+        document.getElementById('emailModal').classList.add('active');
+    }
+
+    function closeEmailModal() {
+        document.getElementById('emailModal').classList.remove('active');
+    }
+
+    async function sendEmail() {
+        const btn = document.getElementById('sendBtn');
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+        btn.disabled = true;
+
+        const payload = {
+            toEmail: currentClientEmail,
+            subject: document.getElementById('emailSubj').value,
+            body: document.getElementById('emailBody').value,
+            pdfBase64: currentPdfBase64
+        };
+
+        try {
+            const res = await fetch('/api/invoice/send', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+
+            if(res.ok) {
+                alert("Email sent successfully!");
+                closeEmailModal();
+            } else {
+                const err = await res.text();
+                alert(`Error: ${err}`);
+            }
+        } catch (error) {
+            alert("Failed to send email. Check backend connection.");
+            console.error(error);
+        } finally {
+            btn.innerHTML = 'Send Invoice';
+            btn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>
